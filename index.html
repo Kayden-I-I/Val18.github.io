@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V18 — Welcome to the Era 🌙</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --gold: #D4A843;
+    --gold-light: #F0D080;
+    --cream: #FBF6EC;
+    --black: #111109;
+    --charcoal: #2A2A24;
+    --soft: #E8E0CC;
+    --accent: #8B7355;
+    --pool: #4A9BB0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #1a1500 0%, var(--black) 70%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(212,168,67,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 20%, rgba(74,155,176,0.06) 0%, transparent 40%);
+  }
+
+  .sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .sparkle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) var(--delay, 0s) infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 15vw, 10rem);
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--soft);
+    margin-top: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .countdown-wrap {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .cd-block {
+    text-align: center;
+    min-width: 70px;
+  }
+
+  .cd-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .cd-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    margin-top: 0.3rem;
+  }
+
+  .cd-sep {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    margin-top: 0.3rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 5rem 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    line-height: 1.15;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 4rem 0;
+    opacity: 0.3;
+  }
+
+  /* RSVP FORM */
+  .rsvp-card {
+    background: var(--charcoal);
+    border: 1px solid rgba(212,168,67,0.15);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    margin-top: 2rem;
+  }
+
+  .field {
+    margin-bottom: 1.5rem;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+
+  .field input, .field select, .field textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,168,67,0.2);
+    border-radius: 0.6rem;
+    padding: 0.85rem 1rem;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .field select option { background: var(--charcoal); }
+
+  .field textarea { min-height: 80px; resize: vertical; }
+
+  /* CHECKBOX GROUPS */
+  .check-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 0.9rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,168,67,0.12);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+
+  .check-item:hover { background: rgba(212,168,67,0.08); border-color: rgba(212,168,67,0.3); }
+
+  .check-item:has(input:checked) {
+    background: rgba(212,168,67,0.15);
+    border-color: var(--gold);
+  }
+
+  .check-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--gold);
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+
+  .check-item span {
+    font-size: 0.88rem;
+    color: var(--soft);
+    line-height: 1.3;
+  }
+
+  .check-item:has(input:checked) span { color: var(--cream); font-weight: 500; }
+
+  /* RADIO */
+  .radio-group {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,168,67,0.12);
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.88rem;
+    color: var(--soft);
+  }
+
+  .radio-item:hover { background: rgba(212,168,67,0.08); }
+
+  .radio-item input[type="radio"] { accent-color: var(--gold); }
+
+  .radio-item:has(input:checked) {
+    background: rgba(212,168,67,0.15);
+    border-color: var(--gold);
+    color: var(--cream);
+  }
+
+  /* SUBMIT BTN */
+  .btn-submit {
+    margin-top: 2rem;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+  }
+
+  /* INFOS GRID */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .info-card {
+    background: var(--charcoal);
+    border: 1px solid rgba(212,168,67,0.12);
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+
+  .info-card-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .info-card h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+
+  .info-card p {
+    font-size: 0.9rem;
+    color: var(--soft);
+    line-height: 1.5;
+  }
+
+  .info-card a {
+    color: var(--pool);
+    text-decoration: none;
+  }
+
+  /* PROGRAMME */
+  .timeline {
+    margin-top: 2rem;
+    position: relative;
+    padding-left: 2rem;
+    border-left: 1px solid rgba(212,168,67,0.2);
+  }
+
+  .tl-item {
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -2.45rem;
+    top: 0.3rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .tl-time {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+    font-weight: 500;
+  }
+
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-desc {
+    font-size: 0.88rem;
+    color: var(--accent);
+    line-height: 1.5;
+  }
+
+  /* PROGRAMME CARDS */
+  .prog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .prog-card {
+    background: var(--charcoal);
+    border: 1px solid rgba(212,168,67,0.12);
+    border-radius: 1rem;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .prog-card:hover { border-color: rgba(212,168,67,0.35); transform: translateY(-2px); }
+
+  .prog-card--night {
+    background: rgba(74,155,176,0.06);
+    border-color: rgba(74,155,176,0.25);
+  }
+
+  .prog-card--warning {
+    background: rgba(212,168,67,0.06);
+    border-color: rgba(212,168,67,0.3);
+  }
+
+  .prog-day {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .prog-time {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+
+  .prog-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .prog-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .prog-desc {
+    font-size: 0.85rem;
+    color: var(--accent);
+    line-height: 1.5;
+  }
+
+  /* RULES */
+  .rule-list {
+    list-style: none;
+    margin-top: 1.5rem;
+  }
+
+  .rule-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    font-size: 0.92rem;
+    color: var(--soft);
+  }
+
+  .rule-list li .icon { flex-shrink: 0; }
+
+  /* ADMIN */
+  .admin-toggle {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(212,168,67,0.4);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+  }
+
+  .admin-toggle:hover { transform: scale(1.1); }
+
+  .admin-panel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 999;
+    overflow-y: auto;
+    padding: 2rem;
+  }
+
+  .admin-panel.open { display: flex; align-items: flex-start; justify-content: center; }
+
+  .admin-inner {
+    background: var(--charcoal);
+    border: 1px solid var(--gold);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    max-width: 800px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .admin-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .admin-close {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--cream);
+    padding: 0.4rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .rsvp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  .rsvp-table th {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--gold);
+    color: var(--gold);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.7rem;
+  }
+
+  .rsvp-table td {
+    padding: 0.6rem 0.6rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: var(--soft);
+    vertical-align: top;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+
+  .badge-yes { background: rgba(80,200,120,0.15); color: #50C878; }
+  .badge-no { background: rgba(255,100,80,0.15); color: #FF6450; }
+  .badge-maybe { background: rgba(212,168,67,0.15); color: var(--gold); }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  /* TRANSPORT */
+  .transport-steps {
+    counter-reset: step;
+    margin-top: 1.5rem;
+  }
+
+  .transport-step {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    counter-increment: step;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(212,168,67,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .step-text {
+    font-size: 0.92rem;
+    color: var(--soft);
+    padding-top: 0.3rem;
+    line-height: 1.5;
+  }
+
+  .step-text strong { color: var(--cream); font-weight: 500; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(17,17,9,0.9), transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--soft);
+    text-decoration: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .check-group { grid-template-columns: 1fr 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+    .rsvp-card { padding: 1.5rem; }
+  }
+
+  /* MISC */
+  .pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.75rem;
+    background: rgba(212,168,67,0.1);
+    border: 1px solid rgba(212,168,67,0.25);
+    border-radius: 2rem;
+    font-size: 0.78rem;
+    color: var(--gold);
+    margin: 0.2rem;
+  }
+
+  .highlight-box {
+    background: rgba(212,168,67,0.06);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 0.5rem 0.5rem 0;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--soft);
+    line-height: 1.6;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--accent);
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">V18</span>
+  <ul class="nav-links">
+    <li><a href="#rsvp">RSVP</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#infos">Infos</a></li>
+    <li><a href="#regles">Règles</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="sparkles" id="sparkles"></div>
+
+  <p class="hero-eyebrow">4 & 5 juillet 2025 — Le But David, Puiseux-en-Bray</p>
+  <h1 class="hero-title">Welcome to<em>V18</em></h1>
+  <p class="hero-sub">Chic · Pool Party · Summer Night ✦</p>
+
+  <div class="countdown-wrap">
+    <div class="cd-block">
+      <span class="cd-num" id="cd-days">--</span>
+      <span class="cd-label">Jours</span>
+    </div>
+    <span class="cd-sep">:</span>
+    <div class="cd-block">
+      <span class="cd-num" id="cd-hours">--</span>
+      <span class="cd-label">Heures</span>
+    </div>
+    <span class="cd-sep">:</span>
+    <div class="cd-block">
+      <span class="cd-num" id="cd-mins">--</span>
+      <span class="cd-label">Minutes</span>
+    </div>
+    <span class="cd-sep">:</span>
+    <div class="cd-block">
+      <span class="cd-num" id="cd-secs">--</span>
+      <span class="cd-label">Secondes</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="section" id="rsvp">
+  <p class="section-label">Ta réponse</p>
+  <h2 class="section-title">RSVP & Organisation</h2>
+  <p style="color:var(--soft); font-size:0.9rem; margin-bottom:0.5rem;">Remplis ce formulaire pour qu'on sache qui vient, ce que tu peux ramener, et comment te loger. <strong style="color:var(--cream);">Obligatoire !</strong></p>
+
+  <div class="rsvp-card">
+    <form id="rsvpForm">
+
+      <div class="field">
+        <label>Ton prénom & nom</label>
+        <input type="text" id="f-name" placeholder="ex. Lucas Martin" required>
+      </div>
+
+      <div class="field">
+        <label>Tu peux aider au rangement dimanche ? *</label>
+        <div class="check-group">
+          <label class="check-item"><input type="checkbox" name="cleanup" value="Oui, je serai là"> <span>✅ Oui, je serai là</span></label>
+          <label class="check-item"><input type="checkbox" name="cleanup" value="Non, je pars tôt"> <span>❌ Non, je pars tôt</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Ton régime alimentaire (plusieurs possibles)</label>
+        <div class="check-group">
+          <label class="check-item"><input type="checkbox" name="diet" value="Omnivore"> <span>🥩 Omnivore</span></label>
+          <label class="check-item"><input type="checkbox" name="diet" value="Végétarien"> <span>🥗 Végétarien</span></label>
+          <label class="check-item"><input type="checkbox" name="diet" value="Halal"> <span>✦ Halal</span></label>
+          <label class="check-item"><input type="checkbox" name="diet" value="Autre"> <span>Autre</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Allergies ou intolérances ?</label>
+        <input type="text" id="f-allergy" placeholder="ex. noix, lactose… (laisser vide si aucune)">
+      </div>
+
+      <!-- À RAMENER -->
+      <div class="field">
+        <label>🍹 Alcool — Ce que tu peux ramener</label>
+        <div class="check-group" id="alcool-checks">
+          <label class="check-item"><input type="checkbox" name="alcool" value="Rhum"> <span>Rhum</span></label>
+          <label class="check-item"><input type="checkbox" name="alcool" value="Vodka"> <span>Vodka</span></label>
+          <label class="check-item"><input type="checkbox" name="alcool" value="Tequila"> <span>Tequila</span></label>
+          <label class="check-item"><input type="checkbox" name="alcool" value="Gin"> <span>Gin</span></label>
+          <label class="check-item"><input type="checkbox" name="alcool" value="Bières (pack)"> <span>Bières (pack)</span></label>
+          <label class="check-item"><input type="checkbox" name="alcool" value="Rosé / vin"> <span>Rosé / vin</span></label>
+          <label class="check-item"><input type="checkbox" name="alcool" value="Champagne"> <span>🥂 Champagne</span></label>
+          <label class="check-item"><input type="checkbox" name="alcool" value="Autre alcool"> <span>Autre</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>🥤 Softs — Ce que tu peux ramener</label>
+        <div class="check-group">
+          <label class="check-item"><input type="checkbox" name="softs" value="Coca-Cola"> <span>Coca-Cola</span></label>
+          <label class="check-item"><input type="checkbox" name="softs" value="Ice Tea"> <span>Ice Tea</span></label>
+          <label class="check-item"><input type="checkbox" name="softs" value="Oasis"> <span>Oasis</span></label>
+          <label class="check-item"><input type="checkbox" name="softs" value="Red Bull / Monster"> <span>Red Bull / Monster</span></label>
+          <label class="check-item"><input type="checkbox" name="softs" value="Fanta"> <span>Fanta</span></label>
+          <label class="check-item"><input type="checkbox" name="softs" value="Schweppes"> <span>Schweppes</span></label>
+          <label class="check-item"><input type="checkbox" name="softs" value="Jus de fruits"> <span>Jus de fruits</span></label>
+          <label class="check-item"><input type="checkbox" name="softs" value="Eau gazeuse"> <span>Eau gazeuse</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>🍿 Nourriture — Ce que tu peux ramener</label>
+        <div class="check-group">
+          <label class="check-item"><input type="checkbox" name="food" value="Chips (grand paquet)"> <span>Chips (grand paquet)</span></label>
+          <label class="check-item"><input type="checkbox" name="food" value="Crackers / apéro"> <span>Crackers / apéro</span></label>
+          <label class="check-item"><input type="checkbox" name="food" value="Gâteaux / cookies"> <span>Gâteaux / cookies</span></label>
+          <label class="check-item"><input type="checkbox" name="food" value="Petits dejs (pain, confiture...)"> <span>Petits dejs (pain, conf…)</span></label>
+          <label class="check-item"><input type="checkbox" name="food" value="Viennoiseries / croissants"> <span>Viennoiseries</span></label>
+          <label class="check-item"><input type="checkbox" name="food" value="Fruits frais"> <span>Fruits frais</span></label>
+          <label class="check-item"><input type="checkbox" name="food" value="Glaces / sorbets"> <span>Glaces / sorbets</span></label>
+          <label class="check-item"><input type="checkbox" name="food" value="Sauces / condiments"> <span>Sauces / condiments</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>🎒 Matos — Ce que tu peux ramener / ce que tu as</label>
+        <div class="check-group">
+          <label class="check-item"><input type="checkbox" name="matos" value="Grande enceinte Bluetooth"> <span>Grande enceinte BT</span></label>
+          <label class="check-item"><input type="checkbox" name="matos" value="Matelas gonflable"> <span>Matelas gonflable</span></label>
+          <label class="check-item"><input type="checkbox" name="matos" value="Glacière"> <span>Glacière</span></label>
+          <label class="check-item"><input type="checkbox" name="matos" value="Glaçons"> <span>Glaçons</span></label>
+          <label class="check-item"><input type="checkbox" name="matos" value="Multiprise"> <span>Multiprise</span></label>
+          <label class="check-item"><input type="checkbox" name="matos" value="Jeux de cartes"> <span>Jeux de cartes</span></label>
+          <label class="check-item"><input type="checkbox" name="matos" value="Raquettes ping-pong/volley"> <span>Raquettes (ping / volley)</span></label>
+          <label class="check-item"><input type="checkbox" name="matos" value="Guirlandes / lumières"> <span>Guirlandes / lumières</span></label>
+          <label class="check-item"><input type="checkbox" name="matos" value="Appareil photo"> <span>Appareil photo</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>🩳 Tu penses à ramener (pour toi)</label>
+        <div class="check-group">
+          <label class="check-item"><input type="checkbox" name="perso" value="Maillot de bain"> <span>Maillot de bain</span></label>
+          <label class="check-item"><input type="checkbox" name="perso" value="Serviette de plage"> <span>Serviette de plage</span></label>
+          <label class="check-item"><input type="checkbox" name="perso" value="Change complet"> <span>Change complet</span></label>
+          <label class="check-item"><input type="checkbox" name="perso" value="Crème solaire"> <span>Crème solaire</span></label>
+          <label class="check-item"><input type="checkbox" name="perso" value="Tenue de soirée élégante"> <span>Tenue élégante 🌙</span></label>
+          <label class="check-item"><input type="checkbox" name="perso" value="Médicaments perso"> <span>Médicaments perso</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>🎵 Suggestions pour la playlist</label>
+        <textarea id="f-playlist" placeholder="Tes artistes / sons pour la soirée ? (optionnel)"></textarea>
+      </div>
+
+      <div class="field">
+        <label>💬 Un message ou une suggestion ?</label>
+        <textarea id="f-msg" placeholder="Idée de jeu, un truc à prévoir, une demande spéciale… dis tout !"></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Envoyer mon RSVP ✦</button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      ✦ Merci ! Ton RSVP a bien été enregistré 🎉
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROGRAMME -->
+<section class="section" id="programme">
+  <p class="section-label">Le week-end</p>
+  <h2 class="section-title">Au programme</h2>
+  <p style="color:var(--soft); font-size:0.9rem; margin-bottom:2rem;">Pas de planning strict — voilà ce qui peut se passer selon l'humeur 👇</p>
+
+  <div class="prog-grid">
+    <div class="prog-card">
+      <div class="prog-icon">🏊</div>
+      <div class="prog-title">Pool Party</div>
+      <div class="prog-desc">Piscine chauffée, bouées, musique en fond. La base.</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">🏓</div>
+      <div class="prog-title">Sports & Jeux</div>
+      <div class="prog-desc">Ping-pong, volley, badminton, pétanque, jeux de cartes… t'as l'embarras du choix.</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">🥂</div>
+      <div class="prog-title">Apéro géant</div>
+      <div class="prog-desc">Cocktails maison, chips, houmous, guacamole. Ça dure le temps qu'il faut.</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">🍽️</div>
+      <div class="prog-title">Grand Buffet</div>
+      <div class="prog-desc">Wraps, salades, taboulé, salade grecque — et le gâteau d'anniversaire 🎂</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">🌙</div>
+      <div class="prog-title">Soirée & Danse</div>
+      <div class="prog-desc">Musique, cocktails, ambiance chic mais détendue. On verra jusqu'où ça va.</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">📸</div>
+      <div class="prog-title">Photos & Souvenirs</div>
+      <div class="prog-desc">On centralise tout sur le groupe Insta. Sortez les appareils photo !</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">☕</div>
+      <div class="prog-title">Brunch du dimanche</div>
+      <div class="prog-desc">Restes de la veille, croissants, café. Détente dans le jardin avant les départs.</div>
+    </div>
+    <div class="prog-card prog-card--warning">
+      <div class="prog-icon">🧹</div>
+      <div class="prog-title">Rangement (obligatoire)</div>
+      <div class="prog-desc"><strong>Tout le monde met la main à la pâte</strong> avant de partir. Non négociable !</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INFOS PRATIQUES -->
+<section class="section" id="infos">
+  <p class="section-label">Infos pratiques</p>
+  <h2 class="section-title">Tout ce qu'il faut savoir</h2>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-icon">📍</div>
+      <h3>Adresse</h3>
+      <p>Le But David<br>60850 Puiseux-en-Bray<br><small style="color:var(--accent);">(pas de wifi, emporte ta data)</small></p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🏠</div>
+      <h3>Couchages</h3>
+      <p>~15 vrais couchages (lits + canapés). Si on est 20 : prévoie un matelas gonflable. Draps disponibles sur place.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🏊</div>
+      <h3>Piscine</h3>
+      <p>Grande piscine chauffée extérieure. Disponible en journée. La nuit, à voir ensemble. <strong style="color:var(--gold);">Règles strictes : voir ci-dessous.</strong></p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🍳</div>
+      <h3>Cuisine</h3>
+      <p>Cuisine équipée, four, plaques, grand frigo + congélateur, barbecue / plancha disponibles.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🎮</div>
+      <h3>Activités</h3>
+      <p>Table de ping-pong, filet de volley, filet de badminton, énorme jardin, balançoire. Ramène tes raquettes & balles !</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🌡️</div>
+      <h3>Météo</h3>
+      <p>Début juillet, il fait chaud. <strong style="color:var(--gold);">Pas de clim.</strong> Pense à l'hydratation et à la crème solaire.</p>
+    </div>
+  </div>
+
+  <!-- TRANSPORT -->
+  <h3 style="font-family:'Playfair Display',serif; margin-top:3rem; font-size:1.5rem; margin-bottom:0.5rem;">🚆 Comment venir</h3>
+  <div class="highlight-box">
+    ⚠️ La maison est à 1h30–2h de Paris en voiture depuis Les Lilas/Romainville. Il est <strong>impossible</strong> de faire le trajet à pied depuis la gare. Tu dois obligatoirement être pris en voiture.
+  </div>
+
+  <div class="transport-steps">
+    <div class="transport-step">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>Depuis Les Lilas / Romainville :</strong> Rejoins la Gare du Nord (RER B ou métro).</div>
+    </div>
+    <div class="transport-step">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>Gare du Nord → Gare de Gisors</strong> en train (environ 1h15). Vérifie les horaires SNCF selon l'heure de départ.</div>
+    </div>
+    <div class="transport-step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong>Gare de Gisors :</strong> Quelqu'un vient te chercher en voiture (moi, mes parents ou mes grands-parents). Coordonne l'heure en avance !</div>
+    </div>
+    <div class="transport-step">
+      <div class="step-num">4</div>
+      <div class="step-text"><strong>Retour dimanche :</strong> Même principe. On organise les navettes ensemble selon les horaires de chacun.</div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:1.5rem;">
+    🚗 On a <strong>3 à 4 voitures</strong> disponibles (mon père, ma mère, ma grand-mère, peut-être moi). On coordonne les trajets ensemble — dis-le dans le formulaire RSVP si tu as besoin d'être pris.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RÈGLES -->
+<section class="section" id="regles">
+  <p class="section-label">Vivre ensemble</p>
+  <h2 class="section-title">Les règles 📋</h2>
+  <p style="color:var(--soft); font-size:0.9rem;">Pour que tout le monde passe une super soirée — et qu'on laisse la maison nickel.</p>
+
+  <ul class="rule-list">
+    <li><span class="icon">🏊</span> <span>Rien dans la piscine — ni verre, ni assiette, ni bouteille. Boire et manger à côté, jamais dedans.</span></li>
+    <li><span class="icon">🔒</span> <span>Interdiction d'entrer dans une autre maison du terrain sans la permission de l'hôte ou de sa famille.</span></li>
+    <li><span class="icon">🍺</span> <span>Alcool avec modération — il fait chaud, on s'hydrate, on veille les uns sur les autres.</span></li>
+    <li><span class="icon">🎵</span> <span>Musique au top toute la soirée — mais évite les 100 dB à 5h du mat. On respecte quand même les voisins.</span></li>
+    <li><span class="icon">💥</span> <span>Casse ou problème : tu viens m'en parler directement. On gère ensemble, sans panique.</span></li>
+    <li><span class="icon">🧹</span> <span>Rangement dimanche : tout le monde met la main à la pâte. C'est non-négociable — merci.</span></li>
+    <li><span class="icon">📸</span> <span>Photos : envoie tout sur le groupe Insta ! On centralise les souvenirs là-bas.</span></li>
+    <li><span class="icon">🌙</span> <span>Tenue élégante souhaitée pour la soirée — pas de dress code strict, mais fais un effort. 😉</span></li>
+    <li><span class="icon">🤝</span> <span>On est tous là pour passer une belle soirée ensemble. Respect, bienveillance, fun — c'est le programme.</span></li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p><em>V18</em> — 4 & 5 juillet 2025 · Le But David, Puiseux-en-Bray</p>
+  <p style="margin-top:0.5rem;">Made with 🌙 pour une soirée inoubliable</p>
+</footer>
+
+<!-- ADMIN BUTTON -->
+<button class="admin-toggle" onclick="toggleAdmin()" title="Voir les RSVP">👑</button>
+
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-inner">
+    <button class="admin-close" onclick="toggleAdmin()">← Fermer</button>
+    <h2>Récap des RSVP</h2>
+    <div id="adminContent"></div>
+  </div>
+</div>
+
+<script>
+// === SPARKLES ===
+const sparklesEl = document.getElementById('sparkles');
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*4}s;`;
+  sparklesEl.appendChild(s);
+}
+
+// === COUNTDOWN ===
+const target = new Date('2026-07-04T15:00:00');
+function updateCountdown() {
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent = '🎉';
+    document.getElementById('cd-hours').textContent = '🎉';
+    document.getElementById('cd-mins').textContent = '🎉';
+    document.getElementById('cd-secs').textContent = '🎉';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// === STORAGE ===
+function getRSVPs() {
+  try { return JSON.parse(localStorage.getItem('v18_rsvps') || '[]'); } catch { return []; }
+}
+function saveRSVP(data) {
+  const list = getRSVPs();
+  list.push({ ...data, timestamp: new Date().toLocaleString('fr-FR') });
+  localStorage.setItem('v18_rsvps', JSON.stringify(list));
+}
+
+// === FORM ===
+document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const getChecked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value).join(', ');
+  const getRadio = (name) => { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : '—'; };
+  const data = {
+    name: document.getElementById('f-name').value,
+    presence: '—',
+    sleep: '—',
+    cleanup: getChecked('cleanup') || '—',
+    diet: getChecked('diet') || '—',
+    allergy: document.getElementById('f-allergy').value || 'Aucune',
+    alcool: getChecked('alcool') || '—',
+    softs: getChecked('softs') || '—',
+    food: getChecked('food') || '—',
+    matos: getChecked('matos') || '—',
+    perso: getChecked('perso') || '—',
+    playlist: document.getElementById('f-playlist').value || '—',
+    msg: document.getElementById('f-msg').value || '—',
+  };
+  saveRSVP(data);
+  this.style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+});
+
+// === ADMIN ===
+function toggleAdmin() {
+  const panel = document.getElementById('adminPanel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) renderAdmin();
+}
+
+function renderAdmin() {
+  const rsvps = getRSVPs();
+  const el = document.getElementById('adminContent');
+  if (!rsvps.length) {
+    el.innerHTML = '<div class="empty-state">Aucun RSVP pour l\'instant 🎈</div>';
+    return;
+  }
+
+  // Summary
+  const yes = rsvps.filter(r => r.presence?.startsWith('Oui')).length;
+  const maybe = rsvps.filter(r => r.presence?.startsWith('Peut')).length;
+  const sleep = rsvps.filter(r => r.sleep?.startsWith('Oui')).length;
+  const cleanup = rsvps.filter(r => r.cleanup?.startsWith('Oui')).length;
+
+  let html = `
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;margin-bottom:2rem;">
+      <div style="background:rgba(80,200,120,0.1);border:1px solid #50C878;border-radius:0.75rem;padding:1rem;text-align:center;">
+        <div style="font-size:2rem;font-family:'Playfair Display',serif;color:#50C878;">${yes}</div>
+        <div style="font-size:0.7rem;color:#50C878;text-transform:uppercase;letter-spacing:0.2em;">Présents</div>
+      </div>
+      <div style="background:rgba(212,168,67,0.1);border:1px solid var(--gold);border-radius:0.75rem;padding:1rem;text-align:center;">
+        <div style="font-size:2rem;font-family:'Playfair Display',serif;color:var(--gold);">${maybe}</div>
+        <div style="font-size:0.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.2em;">Peut-être</div>
+      </div>
+      <div style="background:rgba(74,155,176,0.1);border:1px solid var(--pool);border-radius:0.75rem;padding:1rem;text-align:center;">
+        <div style="font-size:2rem;font-family:'Playfair Display',serif;color:var(--pool);">${sleep}</div>
+        <div style="font-size:0.7rem;color:var(--pool);text-transform:uppercase;letter-spacing:0.2em;">Dorment</div>
+      </div>
+      <div style="background:rgba(255,200,80,0.1);border:1px solid #FFC850;border-radius:0.75rem;padding:1rem;text-align:center;">
+        <div style="font-size:2rem;font-family:'Playfair Display',serif;color:#FFC850;">${cleanup}</div>
+        <div style="font-size:0.7rem;color:#FFC850;text-transform:uppercase;letter-spacing:0.2em;">Rangement</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+    <table class="rsvp-table">
+      <thead>
+        <tr>
+          <th>Prénom</th>
+          <th>Présence</th>
+          <th>Dort</th>
+          <th>Régime</th>
+          <th>Alcool</th>
+          <th>Softs</th>
+          <th>Matos</th>
+          <th>Message</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  rsvps.forEach(r => {
+    const badge = r.presence?.startsWith('Oui') ? 'badge-yes' : r.presence?.startsWith('Peut') ? 'badge-maybe' : 'badge-no';
+    html += `<tr>
+      <td><strong style="color:var(--cream);">${r.name || '—'}</strong></td>
+      <td><span class="badge ${badge}">${r.presence || '—'}</span></td>
+      <td>${r.sleep || '—'}</td>
+      <td>${r.diet || '—'}${r.allergy && r.allergy !== 'Aucune' ? `<br><small style="color:var(--gold);">⚠️ ${r.allergy}</small>` : ''}</td>
+      <td>${r.alcool || '—'}</td>
+      <td>${r.softs || '—'}</td>
+      <td>${r.matos || '—'}</td>
+      <td style="max-width:150px;word-break:break-word;">${r.msg || '—'}</td>
+      <td style="font-size:0.7rem;color:var(--accent);">${r.timestamp || '—'}</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table></div>
+    <button onclick="if(confirm('Effacer tous les RSVP ?')) { localStorage.removeItem('v18_rsvps'); renderAdmin(); }" 
+      style="margin-top:1.5rem;background:rgba(255,100,80,0.1);border:1px solid rgba(255,100,80,0.3);color:#FF6450;padding:0.5rem 1rem;border-radius:0.5rem;cursor:pointer;font-size:0.8rem;">
+      🗑️ Effacer tous les RSVP
+    </button>`;
+
+  el.innerHTML = html;
+}
+
+// Close admin on overlay click
+document.getElementById('adminPanel').addEventListener('click', function(e) {
+  if (e.target === this) toggleAdmin();
+});
+</script>
+</body>
+</html>
